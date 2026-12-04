@@ -112,7 +112,7 @@ Film Hub is a website for searching and exploring movies and TV series. The plat
 - Language switching for UI and `API` data.
 - Color coding for ratings and release dates.
 
-![Search-filter](/img/film-hub/search-filter.png)
+![Search-filter](/public/readme/search-filter.png)
 
 3\. **Testing:**
 
