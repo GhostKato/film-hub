@@ -1,6 +1,6 @@
 # Individual project: film hub
 
-### Description:
+## Description:
 
 Film Hub is a website for searching and exploring movies and TV series. The platform provides a convenient interface to find, track, and manage media content, as well as personalized lists for registered users.
 
@@ -8,7 +8,7 @@ Film Hub is a website for searching and exploring movies and TV series. The plat
 
 ---
 
-### Features:
+## Features:
 
 1. **Homepage:**
    - Slider of popular movies of the day with clickable cards to open details.
@@ -79,7 +79,7 @@ Film Hub is a website for searching and exploring movies and TV series. The plat
 
 ---
 
-### Color coding:
+## Color coding:
 
 - **Release date:**
   - Purple — upcoming
@@ -92,7 +92,7 @@ Film Hub is a website for searching and exploring movies and TV series. The plat
 
 ---
 
-### Stages of implementation:
+## Stages of implementation:
 
 1. **Interface design:**
    - Develop layouts for homepage, search, movies, series, collections, media, and person pages.
@@ -119,7 +119,7 @@ Film Hub is a website for searching and exploring movies and TV series. The plat
 
 ---
 
-### Advantages of using:
+## Advantages of using:
 
 - Quick access to movies and TV series information.
 - Personalized lists for favorites, watch later, and recommended content.
@@ -132,7 +132,7 @@ Film Hub is a website for searching and exploring movies and TV series. The plat
 
 ---
 
-### Technologies used:
+## Technologies used:
 
 1. **Programming languages:**
    - **JavaScript**
