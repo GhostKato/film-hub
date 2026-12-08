@@ -29,7 +29,7 @@ const toggleWidget = () => {
 <style scoped>
 .chat-launcher {
   position: fixed;
-  right: 20px;
+  right: 8px;
   bottom: 20px;
   z-index: 75;
   width: 56px;
@@ -112,6 +112,12 @@ const toggleWidget = () => {
       0 14px 28px rgba(159, 27, 25, 0.58),
       0 0 0 11px rgba(255, 61, 0, 0),
       inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  }
+}
+@media (min-width: 800px) {
+  .chat-launcher {
+    right: 27px;
+    bottom: 11px;
   }
 }
 </style>
