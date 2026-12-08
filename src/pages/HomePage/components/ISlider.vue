@@ -124,7 +124,7 @@ onMounted(() => {
   opacity: 1;
 }
 .mySwiper {
-  padding: 24px 0;
+  padding: 14px 0;
 }
 .slide-link {
   display: flex;
@@ -133,7 +133,7 @@ onMounted(() => {
 }
 .poster {
   width: auto;
-  height: 160px;
+  height: 150px;
   border-radius: 12px;
   border: 1px solid var(--glass-border);
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.75);
@@ -160,13 +160,13 @@ onMounted(() => {
 
 @media (min-width: 1024px) {
   .poster {
-    height: 220px;
+    height: clamp(160px, 20vh, 210px);
   }
 }
 
 @media (min-width: 1920px) {
   .poster {
-    height: 260px;
+    height: clamp(175px, 21vh, 235px);
   }
 }
 </style>
