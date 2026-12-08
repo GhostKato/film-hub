@@ -32,7 +32,7 @@ import UserBar from './UserBar.vue'
 
 const route = useRoute()
 const windowWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 1920)
-const isLargeScreen = computed(() => windowWidth.value >= 1920)
+const isLargeScreen = computed(() => windowWidth.value >= 1280)
 
 const theme = computed(() => {
   const path = route.path

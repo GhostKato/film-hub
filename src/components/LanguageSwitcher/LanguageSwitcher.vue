@@ -38,7 +38,7 @@ const languages: { label: string; value: LangCode }[] = [
 const currentLang = computed(() => languageStore.lang as LangCode)
 
 const windowWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 1920)
-const isLargeScreen = computed(() => windowWidth.value >= 1920)
+const isLargeScreen = computed(() => windowWidth.value >= 1280)
 
 const updateWidth = () => {
   windowWidth.value = window.innerWidth
