@@ -122,6 +122,8 @@
                   >
                 </p>
               </div>
+
+              <CollectionButtons :media="toCollectionMedia(msg.mediaCard)" />
             </div>
 
             <div v-if="editingMessageId === msg.id" class="inline-edit-box">
@@ -184,8 +186,10 @@ import { useChatStore } from '@/stores/chat'
 import { useAuthStore } from '@/stores/auth'
 import { useFriendsStore } from '@/stores/friends'
 import { getImageUrl } from '@/utils/getImageUrl'
-import type { ChatMessage } from '@/types/chat'
+import type { ChatMessage, SharedMediaCard } from '@/types/chat'
+import type { FirebaseItemType } from '@/types/media'
 import UserBadge from './UserBadge.vue'
+import CollectionButtons from '@/components/CollectionButtons/CollectionButtons.vue'
 
 const chatStore = useChatStore()
 const authStore = useAuthStore()
@@ -204,6 +208,17 @@ let typingTimer: ReturnType<typeof setTimeout> | null = null
 let leaveConfirmTimer: ReturnType<typeof setTimeout> | null = null
 
 const isMyMessage = (msg: ChatMessage) => msg.senderId === authStore.user?.uid
+
+const toCollectionMedia = (card: SharedMediaCard): FirebaseItemType => ({
+  id: card.id,
+  media_type: card.media_type,
+  title: card.media_type === 'movie' ? card.title : undefined,
+  name: card.media_type === 'tv' ? card.title : undefined,
+  poster_path: card.poster_path,
+  release_date: card.media_type === 'movie' ? card.release_date : undefined,
+  first_air_date: card.media_type === 'tv' ? card.release_date : undefined,
+  vote_average: card.vote_average,
+})
 
 const hasMyMessages = computed(() =>
   chatStore.activeMessages.some((msg) => !msg.isSystem && msg.senderId === authStore.user?.uid),
@@ -704,10 +719,11 @@ const formatTime = (ts: number) =>
   background-color: var(--glass-red-soft);
 }
 .media-share-card {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 7px;
+  padding: 7px 38px 7px 7px;
   border-radius: 10px;
   background: var(--glass-card);
   border: 1px solid var(--glass-border);
@@ -728,6 +744,16 @@ const formatTime = (ts: number) =>
 .media-share-card:active {
   transform: translateY(1px) scale(0.98);
   box-shadow: none;
+}
+.media-share-card :deep(.small-btn-container) {
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  gap: 4px;
+}
+.media-share-card :deep(.small-btn-item svg) {
+  width: 18px;
+  height: 18px;
 }
 .share-poster {
   width: 48px;
