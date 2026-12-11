@@ -61,7 +61,11 @@
       </Transition>
 
       <div ref="messagesBox" class="messages-area">
-        <template v-for="msg in chatStore.activeMessages" :key="msg.id">
+        <template v-for="(msg, index) in chatStore.activeMessages" :key="msg.id">
+          <div v-if="shouldShowDateDivider(index)" class="date-divider-pill">
+            {{ formatDateDivider(msg.createdAt) }}
+          </div>
+
           <div v-if="msg.isSystem" class="system-event-pill">
             <span>{{ msg.text }}</span>
             <span class="system-event-time">{{ formatTime(msg.createdAt) }}</span>
@@ -171,6 +175,7 @@
     </form>
   </div>
 </template>
+
 <script setup lang="ts">
 import { ref, computed, watch, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
@@ -186,7 +191,7 @@ const chatStore = useChatStore()
 const authStore = useAuthStore()
 const friendsStore = useFriendsStore()
 const router = useRouter()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const draft = ref('')
 const messagesBox = ref<HTMLElement | null>(null)
@@ -208,6 +213,35 @@ const isMessageReadByOthers = (msg: ChatMessage) => {
   const myUid = authStore.user?.uid
   if (!myUid || !msg.readBy) return false
   return msg.readBy.some((uid) => uid !== myUid)
+}
+
+const getDayStart = (ts: number) => {
+  const d = new Date(ts)
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()
+}
+
+const shouldShowDateDivider = (index: number) => {
+  const current = chatStore.activeMessages[index]
+  if (!current) return false
+  if (index === 0) return true
+  const prev = chatStore.activeMessages[index - 1]
+  if (!prev) return true
+  return getDayStart(current.createdAt) !== getDayStart(prev.createdAt)
+}
+
+const formatDateDivider = (ts: number) => {
+  const msgDay = getDayStart(ts)
+  const now = new Date()
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
+  const yesterdayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1).getTime()
+
+  if (msgDay === todayStart) return t('chat.today')
+  if (msgDay === yesterdayStart) return t('chat.yesterday')
+
+  return new Date(ts).toLocaleDateString(locale.value, {
+    day: 'numeric',
+    month: 'long',
+  })
 }
 
 const resetLeaveConfirm = () => {
@@ -535,6 +569,25 @@ const formatTime = (ts: number) =>
   background:
     linear-gradient(180deg, rgba(8, 4, 4, 0.82) 0%, rgba(8, 4, 4, 0.88) 100%),
     url('/chat-bg.jpg') center / cover no-repeat;
+}
+.date-divider-pill {
+  align-self: center;
+  padding: 3px 12px;
+  margin: 2px 0;
+  border-radius: 999px;
+  background: rgba(18, 22, 26, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: var(--color-light-grey);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  user-select: none;
+  flex-shrink: 0;
 }
 .system-event-pill {
   align-self: center;

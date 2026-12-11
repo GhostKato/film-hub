@@ -150,7 +150,9 @@
     "broadcast_btn": "Рассылка",
     "cancel_group_send": "Отменить рассылку",
     "broadcast_direct_type": "Личное",
-    "broadcast_system_type": "Системное"
+    "broadcast_system_type": "Системное",
+    "today": "Сегодня",
+    "yesterday": "Вчера"
   },
   "filters_bar": {
     "all": "Все",

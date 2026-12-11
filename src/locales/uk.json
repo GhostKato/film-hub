@@ -150,7 +150,9 @@
     "broadcast_btn": "Розсилка",
     "cancel_group_send": "Скасувати розсилку",
     "broadcast_direct_type": "Особисте",
-    "broadcast_system_type": "Системне"
+    "broadcast_system_type": "Системне",
+    "today": "Сьогодні",
+    "yesterday": "Вчора"
   },
   "filters_bar": {
     "all": "Всі",

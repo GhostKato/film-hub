@@ -150,7 +150,9 @@
     "group_chats": "Group chat",
     "cancel_group_send": "Cancel broadcast",
     "broadcast_direct_type": "Direct",
-    "broadcast_system_type": "System"
+    "broadcast_system_type": "System",
+    "today": "Today",
+    "yesterday": "Yesterday"
   },
   "filters_bar": {
     "all": "All",
