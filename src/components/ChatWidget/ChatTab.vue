@@ -366,6 +366,7 @@ watch(
 const formatTime = (ts: number) =>
   new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
 </script>
+
 <style scoped>
 .chat-tab {
   display: flex;
@@ -553,8 +554,9 @@ const formatTime = (ts: number) =>
 }
 .msg-bubble {
   min-width: 190px;
-  min-height: 80px;
   max-width: 82%;
+  height: auto;
+  flex-shrink: 0;
   align-self: flex-start;
   padding: 8px 12px;
   border-radius: 12px;
@@ -563,8 +565,7 @@ const formatTime = (ts: number) =>
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 4px;
+  gap: 6px;
 }
 .msg-bubble.mine {
   align-self: flex-end;
@@ -573,11 +574,12 @@ const formatTime = (ts: number) =>
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 .msg-top {
-  height: 18px;
+  min-height: 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 .msg-author {
   font-size: 11px;
@@ -650,6 +652,7 @@ const formatTime = (ts: number) =>
 }
 .media-share-card {
   display: flex;
+  align-items: center;
   gap: 10px;
   padding: 7px;
   border-radius: 10px;
@@ -657,6 +660,8 @@ const formatTime = (ts: number) =>
   border: 1px solid var(--glass-border);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
   cursor: pointer;
+  overflow: hidden;
+  flex-shrink: 0;
   transition:
     border-color 0.25s ease,
     background-color 0.25s ease,
@@ -674,11 +679,13 @@ const formatTime = (ts: number) =>
 .share-poster {
   width: 48px;
   height: 72px;
+  flex-shrink: 0;
   border-radius: 6px;
   object-fit: cover;
   border: 1px solid var(--glass-border);
 }
 .share-info {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -706,6 +713,7 @@ const formatTime = (ts: number) =>
   font-size: 10px;
   color: var(--color-light-grey);
   align-self: flex-end;
+  flex-shrink: 0;
 }
 .read-ticks {
   margin-left: 4px;
