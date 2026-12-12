@@ -1,5 +1,5 @@
 <template>
-  <div class="big-btn-container" v-if="isMediaPage">
+  <div class="big-btn-container" v-if="variant === 'full'">
     <IButton
       variant="big-btn-collection"
       :class="['btn-favorite', { 'is-favorite': isFavorite(media.id) }]"
@@ -39,53 +39,45 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useMediaStore } from '@/stores/media'
 import IButton from '@/components/IButton/IButton.vue'
 import FavoriteIcon from '../icons/FavoriteIcon.vue'
 import WatchLaterIcon from '../icons/WatchLaterIcon.vue'
-import { useRoute } from 'vue-router'
-import { computed } from 'vue'
 import type { FirebaseItemType } from '@/types/media'
 
-const { media } = defineProps<{ media: FirebaseItemType }>()
+const { media, variant = 'compact' } = defineProps<{
+  media: FirebaseItemType
+  variant?: 'full' | 'compact'
+}>()
 
 const mediaStore = useMediaStore()
 
-const route = useRoute()
-const currentType = computed<'movie' | 'tv'>(() => {
-  return route.path.startsWith('/series') ? 'tv' : 'movie'
+const resolvedType = computed<'movie' | 'tv'>(() => {
+  if (media.media_type === 'tv' || media.media_type === 'movie') {
+    return media.media_type
+  }
+  return media.first_air_date || (media.name && !media.title) ? 'tv' : 'movie'
 })
-
-const isMediaPage = computed(() => route.name === 'media')
-
-const typeToCheck = computed(() => media.media_type ?? currentType.value)
 
 const isFavorite = (id: number) => {
   return mediaStore
     .favoriteList()
-    .some((item) => item.id === id && item.media_type === typeToCheck.value)
+    .some((item) => item.id === id && item.media_type === resolvedType.value)
 }
 
 const isWatchLater = (id: number) => {
   return mediaStore
     .watchLaterList()
-    .some((item) => item.id === id && item.media_type === typeToCheck.value)
+    .some((item) => item.id === id && item.media_type === resolvedType.value)
 }
 
 const toggleFavorite = (item: FirebaseItemType) => {
-  const docData = {
-    ...item,
-    media_type: item.media_type ?? currentType.value,
-  }
-  mediaStore.toggleMedia(docData, 'favorite')
+  mediaStore.toggleMedia({ ...item, media_type: resolvedType.value }, 'favorite')
 }
 
 const toggleWatchLater = (item: FirebaseItemType) => {
-  const docData = {
-    ...item,
-    media_type: item.media_type ?? currentType.value,
-  }
-  mediaStore.toggleMedia(docData, 'watch_later')
+  mediaStore.toggleMedia({ ...item, media_type: resolvedType.value }, 'watch_later')
 }
 </script>
 

@@ -56,7 +56,7 @@
                 <span v-for="genre in media.genres" :key="genre.id">{{ genre.name }}</span>
               </div>
             </div>
-            <CollectionButtons :media="{ ...media, media_type: type }" />
+            <CollectionButtons :media="{ ...media, media_type: type }" variant="full" />
             <div class="share-actions">
               <ShareButton :title="media.title ?? media.name ?? ''" />
               <RecommendButton
