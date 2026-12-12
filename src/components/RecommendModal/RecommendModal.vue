@@ -86,7 +86,7 @@ import { notificationStore } from '@/stores/notifications'
 import { getImageUrl } from '@/utils/getImageUrl'
 import type { SharedMediaCard } from '@/types/chat'
 import XIcon from '@/components/icons/XIcon.vue'
-import UserBadge from '@/components/ChatWidget/UserBadge.vue'
+import UserBadge from '@/components/ChatWidget/users/UserBadge.vue'
 
 const props = defineProps<{
   media: SharedMediaCard

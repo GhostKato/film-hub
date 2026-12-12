@@ -26,11 +26,11 @@
 <script setup lang="ts">
 import { computed, ref, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import type { UserProfile } from '@/types/chat'
-import { getDaysOnSite, getRoleIcon, getRoleTranslationKey } from '@/utils/userHelpers'
-import { useChatStore } from '@/stores/chat'
-import { useMediaStore } from '@/stores/media'
-import { MAIN_ACCOUNT_ID } from '@/constants/env'
+import type { UserProfile } from '../../../types/chat'
+import { getDaysOnSite, getRoleIcon, getRoleTranslationKey } from '../../../utils/userHelpers'
+import { useChatStore } from '../../../stores/chat'
+import { useMediaStore } from '../../../stores/media'
+import { MAIN_ACCOUNT_ID } from '../../../constants/env'
 
 const props = withDefaults(
   defineProps<{

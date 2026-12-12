@@ -95,10 +95,10 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { getImageUrl } from '@/utils/getImageUrl'
-import type { ChatMessage, SharedMediaCard } from '@/types/chat'
-import type { FirebaseItemType } from '@/types/media'
-import CollectionButtons from '@/components/CollectionButtons/CollectionButtons.vue'
+import { getImageUrl } from '../../../utils/getImageUrl'
+import type { ChatMessage, SharedMediaCard } from '../../../types/chat'
+import type { FirebaseItemType } from '../../../types/media'
+import CollectionButtons from '../../../components/CollectionButtons/CollectionButtons.vue'
 
 const props = defineProps<{
   msg: ChatMessage

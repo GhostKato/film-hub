@@ -29,7 +29,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { UserProfile } from '@/types/chat'
-import UserBadge from './UserBadge.vue'
+import UserBadge from '../users/UserBadge.vue'
 
 const props = defineProps<{
   isGroup?: boolean

@@ -56,7 +56,7 @@
 <script setup lang="ts">
 import { ref, onUnmounted } from 'vue'
 import type { UserProfile } from '@/types/chat'
-import UserBadge from './UserBadge.vue'
+import UserBadge from '../users/UserBadge.vue'
 
 defineProps<{
   peerProfile: UserProfile | null
