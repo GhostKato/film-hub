@@ -14,6 +14,7 @@ import {
   orderBy,
   onSnapshot,
   arrayUnion,
+  arrayRemove,
   increment,
   writeBatch,
 } from 'firebase/firestore'
@@ -388,6 +389,43 @@ export const editChatMessage = async (chatId: string, messageId: string, newText
     text: newText.trim(),
     editedAt: Date.now(),
   })
+}
+
+export const toggleMessageReaction = async (
+  chatId: string,
+  messageId: string,
+  emoji: string,
+  uid: string,
+) => {
+  const msgRef = doc(db, 'chats', chatId, 'messages', messageId)
+  const snap = await getDoc(msgRef)
+  if (!snap.exists()) return
+
+  const data = snap.data() as ChatMessage
+  const currentReactions = data.reactions || {}
+  const updates: Record<string, unknown> = {}
+  let alreadyHadThisEmoji = false
+
+  for (const [key, uids] of Object.entries(currentReactions)) {
+    if (Array.isArray(uids) && uids.includes(uid)) {
+      if (key === emoji) {
+        alreadyHadThisEmoji = true
+      }
+      if (uids.length <= 1) {
+        updates[`reactions.${key}`] = deleteField()
+      } else {
+        updates[`reactions.${key}`] = arrayRemove(uid)
+      }
+    }
+  }
+
+  if (!alreadyHadThisEmoji) {
+    updates[`reactions.${emoji}`] = arrayUnion(uid)
+  }
+
+  if (Object.keys(updates).length) {
+    await updateDoc(msgRef, updates)
+  }
 }
 
 export const subscribeSystemMessages = (

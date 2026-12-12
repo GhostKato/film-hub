@@ -1,18 +1,21 @@
 <template>
   <form class="input-bar" @submit.prevent="handleSend">
     <input
+      ref="inputRef"
       v-model="draft"
       type="text"
       class="chat-input"
       :placeholder="$t('chat.message_placeholder')"
       @input="handleTyping"
     />
+    <EmojiPickerPopover ref="emojiPickerRef" @select="insertEmoji" />
     <button type="submit" class="send-btn" :disabled="!draft.trim()">➤</button>
   </form>
 </template>
 
 <script setup lang="ts">
 import { ref, onUnmounted } from 'vue'
+import EmojiPickerPopover from './EmojiPickerPopover.vue'
 
 const emit = defineEmits<{
   (e: 'send', text: string): void
@@ -20,6 +23,8 @@ const emit = defineEmits<{
 }>()
 
 const draft = ref('')
+const inputRef = ref<HTMLInputElement | null>(null)
+const emojiPickerRef = ref<InstanceType<typeof EmojiPickerPopover> | null>(null)
 let typingTimer: ReturnType<typeof setTimeout> | null = null
 
 const clearTypingTimer = () => {
@@ -37,10 +42,17 @@ const handleTyping = () => {
   }, 2000)
 }
 
+const insertEmoji = (emoji: string) => {
+  draft.value += emoji
+  handleTyping()
+  inputRef.value?.focus()
+}
+
 const handleSend = () => {
   const text = draft.value.trim()
   if (!text) return
   draft.value = ''
+  emojiPickerRef.value?.close()
   clearTypingTimer()
   emit('typing', false)
   emit('send', text)
@@ -53,6 +65,7 @@ onUnmounted(() => {
 
 <style scoped>
 .input-bar {
+  position: relative;
   display: flex;
   gap: 8px;
   padding: 10px;
@@ -61,6 +74,7 @@ onUnmounted(() => {
 }
 .chat-input {
   flex: 1;
+  min-width: 0;
   padding: 8px 12px;
   border-radius: 8px;
   border: 1px solid var(--glass-border);
@@ -85,6 +99,7 @@ onUnmounted(() => {
 }
 .send-btn {
   width: 40px;
+  flex-shrink: 0;
   border-radius: 8px;
   border: 1px solid var(--glass-border);
   background-color: var(--glass-red);

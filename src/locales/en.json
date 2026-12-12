@@ -152,7 +152,8 @@
     "broadcast_direct_type": "Direct",
     "broadcast_system_type": "System",
     "today": "Today",
-    "yesterday": "Yesterday"
+    "yesterday": "Yesterday",
+    "emoji_picker": "Emojis"
   },
   "filters_bar": {
     "all": "All",

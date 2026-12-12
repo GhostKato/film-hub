@@ -57,6 +57,7 @@ export interface ChatMessage {
   senderRole: UserRole
   text: string
   mediaCard?: SharedMediaCard
+  reactions?: Record<string, string[]>
   isSystem?: boolean
   isAnonymous?: boolean
   deletedFor: string[]

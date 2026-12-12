@@ -152,7 +152,8 @@
     "broadcast_direct_type": "Особисте",
     "broadcast_system_type": "Системне",
     "today": "Сьогодні",
-    "yesterday": "Вчора"
+    "yesterday": "Вчора",
+    "emoji_picker": "Смайлики"
   },
   "filters_bar": {
     "all": "Всі",

@@ -8,11 +8,28 @@
     <span class="system-event-time">{{ formattedTime }}</span>
   </div>
 
-  <div v-else class="msg-bubble" :class="{ mine: isMine }">
+  <div
+    v-else
+    class="msg-bubble"
+    :class="{ mine: isMine, 'reaction-open': isReactionOpen }"
+    @mouseenter="onMouseEnter"
+    @mouseleave="onMouseLeave"
+    @click.stop="$emit('toggle-reaction-bar', msg.id)"
+    @dblclick.stop="handleDoubleClick"
+  >
+    <MessageReactions
+      mode="picker"
+      :reactions="msg.reactions"
+      :current-uid="currentUid"
+      :is-mine="isMine"
+      :is-picker-open="isHovered || isReactionOpen"
+      @toggle="onToggleReaction"
+    />
+
     <div class="msg-top">
       <span class="msg-author">{{ msg.senderName }}</span>
 
-      <div v-if="isEditMode && isMine" class="msg-controls">
+      <div v-if="isEditMode && isMine" class="msg-controls" @click.stop @dblclick.stop>
         <button
           v-if="msg.text"
           class="del-btn edit"
@@ -41,7 +58,8 @@
     <div
       v-if="msg.mediaCard"
       class="media-share-card"
-      @click="$emit('open-media', msg.mediaCard.media_type, msg.mediaCard.id)"
+      @click.stop="$emit('open-media', msg.mediaCard.media_type, msg.mediaCard.id)"
+      @dblclick.stop
     >
       <img
         v-if="msg.mediaCard.poster_path"
@@ -61,7 +79,7 @@
       <CollectionButtons :media="toCollectionMedia(msg.mediaCard)" />
     </div>
 
-    <div v-if="isEditing" class="inline-edit-box">
+    <div v-if="isEditing" class="inline-edit-box" @click.stop @dblclick.stop>
       <input
         v-model="editingText"
         type="text"
@@ -84,21 +102,31 @@
 
     <p v-else-if="msg.text" class="msg-text">{{ msg.text }}</p>
 
-    <span class="msg-time">
-      <span v-if="msg.editedAt" class="edited-label">({{ $t('chat.edited_mark') }}) </span>
-      {{ formattedTime }}
-      <span v-if="isMine" class="read-ticks" :class="{ read: isReadByOthers }"> ✓ </span>
-    </span>
+    <div class="msg-bottom">
+      <MessageReactions
+        mode="chips"
+        :reactions="msg.reactions"
+        :current-uid="currentUid"
+        @toggle="onToggleReaction"
+      />
+
+      <span class="msg-time">
+        <span v-if="msg.editedAt" class="edited-label">({{ $t('chat.edited_mark') }}) </span>
+        {{ formattedTime }}
+        <span v-if="isMine" class="read-ticks" :class="{ read: isReadByOthers }"> ✓ </span>
+      </span>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { getImageUrl } from '../../../utils/getImageUrl'
 import type { ChatMessage, SharedMediaCard } from '../../../types/chat'
 import type { FirebaseItemType } from '../../../types/media'
 import CollectionButtons from '../../../components/CollectionButtons/CollectionButtons.vue'
+import MessageReactions from './MessageReactions.vue'
 
 const props = defineProps<{
   msg: ChatMessage
@@ -106,6 +134,8 @@ const props = defineProps<{
   isMine: boolean
   isEditMode: boolean
   isReadByOthers: boolean
+  currentUid?: string
+  isReactionOpen: boolean
 }>()
 
 const emit = defineEmits<{
@@ -113,12 +143,62 @@ const emit = defineEmits<{
   (e: 'delete-for-me', messageId: string): void
   (e: 'delete-for-everyone', messageId: string): void
   (e: 'open-media', type: 'movie' | 'tv', id: number): void
+  (e: 'toggle-reaction', messageId: string, emoji: string): void
+  (e: 'toggle-reaction-bar', messageId: string): void
 }>()
 
 const { t, locale } = useI18n()
 
+const isHovered = ref(false)
 const isEditing = ref(false)
 const editingText = ref('')
+let hoverCloseTimer: ReturnType<typeof setTimeout> | null = null
+
+const myCurrentReaction = computed(() => {
+  if (!props.currentUid || !props.msg.reactions) return null
+  for (const [emoji, uids] of Object.entries(props.msg.reactions)) {
+    if (Array.isArray(uids) && uids.includes(props.currentUid)) {
+      return emoji
+    }
+  }
+  return null
+})
+
+const clearHoverTimer = () => {
+  if (hoverCloseTimer) {
+    clearTimeout(hoverCloseTimer)
+    hoverCloseTimer = null
+  }
+}
+
+const onMouseEnter = () => {
+  clearHoverTimer()
+  isHovered.value = true
+}
+
+const onMouseLeave = () => {
+  clearHoverTimer()
+  hoverCloseTimer = setTimeout(() => {
+    isHovered.value = false
+  }, 180)
+}
+
+const onToggleReaction = (emoji: string) => {
+  clearHoverTimer()
+  isHovered.value = false
+  emit('toggle-reaction', props.msg.id, emoji)
+}
+
+const handleDoubleClick = () => {
+  if (isEditing.value || !props.currentUid) return
+  window.getSelection()?.removeAllRanges()
+  const targetEmoji = myCurrentReaction.value || '❤️'
+  onToggleReaction(targetEmoji)
+}
+
+onUnmounted(() => {
+  clearHoverTimer()
+})
 
 const startEditing = () => {
   isEditing.value = true
@@ -213,6 +293,7 @@ const formattedTime = computed(() =>
   font-size: 10px;
 }
 .msg-bubble {
+  position: relative;
   min-width: 190px;
   max-width: 82%;
   height: auto;
@@ -226,6 +307,10 @@ const formattedTime = computed(() =>
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+.msg-bubble:hover,
+.msg-bubble.reaction-open {
+  z-index: 15;
 }
 .msg-bubble.mine {
   align-self: flex-end;
@@ -380,10 +465,20 @@ const formattedTime = computed(() =>
   line-height: 1.4;
   word-break: break-word;
 }
+.msg-bottom {
+  min-height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  flex-shrink: 0;
+}
 .msg-time {
   font-size: 10px;
+  line-height: 1;
   color: var(--color-light-grey);
-  align-self: flex-end;
+  margin-left: auto;
   flex-shrink: 0;
 }
 .read-ticks {

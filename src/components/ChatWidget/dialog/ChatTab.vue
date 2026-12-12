@@ -1,5 +1,5 @@
 <template>
-  <div class="chat-tab">
+  <div class="chat-tab" @click="activeReactionMsgId = null">
     <ChatTabHeader
       v-if="chatStore.activeChatId"
       :key="chatStore.activeChatId"
@@ -32,10 +32,14 @@
           :is-mine="isMyMessage(msg)"
           :is-edit-mode="isEditMode"
           :is-read-by-others="isMessageReadByOthers(msg)"
+          :current-uid="authStore.user?.uid"
+          :is-reaction-open="activeReactionMsgId === msg.id"
           @edit="chatStore.editMessage"
           @delete-for-me="chatStore.removeMessage"
           @delete-for-everyone="chatStore.removeMessageForEveryone"
           @open-media="openMedia"
+          @toggle-reaction="handleToggleReaction"
+          @toggle-reaction-bar="toggleReactionBar"
         />
       </div>
     </div>
@@ -52,8 +56,8 @@
 import { ref, computed, watch, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { useChatStore } from '@/stores/chat'
-import { useAuthStore } from '@/stores/auth'
+import { useChatStore } from '../../../stores/chat'
+import { useAuthStore } from '../../../stores/auth'
 import { useFriendsStore } from '@/stores/friends'
 import type { ChatMessage } from '@/types/chat'
 import ChatTabHeader from './ChatTabHeader.vue'
@@ -68,6 +72,7 @@ const { t } = useI18n()
 
 const messagesBox = ref<HTMLElement | null>(null)
 const isEditMode = ref(false)
+const activeReactionMsgId = ref<string | null>(null)
 
 const isMyMessage = (msg: ChatMessage) => msg.senderId === authStore.user?.uid
 
@@ -79,6 +84,15 @@ const isMessageReadByOthers = (msg: ChatMessage) => {
   const myUid = authStore.user?.uid
   if (!myUid || !msg.readBy) return false
   return msg.readBy.some((uid) => uid !== myUid)
+}
+
+const toggleReactionBar = (messageId: string) => {
+  activeReactionMsgId.value = activeReactionMsgId.value === messageId ? null : messageId
+}
+
+const handleToggleReaction = async (messageId: string, emoji: string) => {
+  activeReactionMsgId.value = null
+  await chatStore.toggleReaction(messageId, emoji)
 }
 
 const getDayStart = (ts: number) => {
@@ -103,7 +117,6 @@ const peerProfile = computed(() => {
     null
   )
 })
-
 const groupMembersList = computed(() => {
   const room = chatStore.activeRoom
   if (!room?.isGroup) return []
@@ -165,6 +178,7 @@ watch(
   () => chatStore.activeChatId,
   () => {
     isEditMode.value = false
+    activeReactionMsgId.value = null
   },
 )
 
@@ -238,7 +252,7 @@ watch(
   flex: 1;
   height: 100%;
   overflow-y: auto;
-  padding: 12px;
+  padding: 28px 12px 12px;
   display: flex;
   flex-direction: column;
   gap: 10px;

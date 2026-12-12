@@ -31,6 +31,7 @@ import {
   subscribeChatMessages,
   subscribeSystemMessages,
   subscribeUserChats,
+  toggleMessageReaction,
 } from '@/api/chat'
 import {
   subscribeAllUsers,
@@ -130,7 +131,6 @@ export const useChatStore = defineStore('chat', () => {
     mediaStore.recommended = cleanFavorites
     mediaStore.recommendedSourceUid = sourceUid
   }
-
   const resetCinephileToOwner = async () => {
     if (!canManageCinephile.value || !currentUserProfile.value) return
     await assignFeaturedCinephile({
@@ -256,7 +256,6 @@ export const useChatStore = defineStore('chat', () => {
       systemMessages.value = items
     })
   }
-
   const cleanup = () => {
     if (unsubChats) unsubChats()
     if (unsubMessages) unsubMessages()
@@ -384,6 +383,7 @@ export const useChatStore = defineStore('chat', () => {
     })
     await subscribeToRoom(chatId, null)
   }
+
   const startChatWithSelected = async (selectedUids: string[], groupTitle?: string) => {
     const uid = authStore.user?.uid
     if (!uid || !currentUserProfile.value) return
@@ -475,6 +475,11 @@ export const useChatStore = defineStore('chat', () => {
     await editChatMessage(activeChatId.value, messageId, trimmed)
   }
 
+  const toggleReaction = async (messageId: string, emoji: string) => {
+    if (!activeChatId.value || !authStore.user?.uid) return
+    await toggleMessageReaction(activeChatId.value, messageId, emoji, authStore.user.uid)
+  }
+
   const removeMessage = async (messageId: string) => {
     if (!activeChatId.value || !authStore.user?.uid) return
     await deleteMessageForMe(activeChatId.value, messageId, authStore.user.uid)
@@ -551,6 +556,7 @@ export const useChatStore = defineStore('chat', () => {
     sendSystemBroadcast,
     setTyping,
     editMessage,
+    toggleReaction,
     removeMessage,
     removeMessageForEveryone,
     clearCurrentChat,
