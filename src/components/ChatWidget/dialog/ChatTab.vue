@@ -170,7 +170,6 @@ const handleCloseChat = () => {
 }
 
 const openMedia = (type: 'movie' | 'tv', id: number) => {
-  chatStore.isOpen = false
   router.push({ name: 'media', params: { type, id } })
 }
 

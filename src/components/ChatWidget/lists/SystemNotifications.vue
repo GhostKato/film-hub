@@ -103,7 +103,6 @@ const router = useRouter()
 const releaseList = computed(() => mediaStore.releaseList())
 
 const openMedia = (type: 'movie' | 'tv', id: number) => {
-  chatStore.isOpen = false
   router.push({ name: 'media', params: { type, id } })
 }
 
