@@ -1,4 +1,4 @@
-# Individual project: film hub
+# Individual project: Film Hub
 
 ## Description:
 
