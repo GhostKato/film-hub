@@ -66,6 +66,12 @@ Film Hub is a website for searching and exploring movies and TV series. The plat
    - Saved data for non-authenticated users is stored locally (`LocalStorage`) and automatically merges with the cloud upon login.
    - Keyboard shortcuts (`1–5` for quick page navigation, `Esc` to close modals, `Left/Right` arrows for pagination).
 
+![Header](/public/readme/header.png)
+
+![Loginization](/public/readme/loginization.png)
+
+![Edit-user](/public/readme/edit-user.png)
+
 9. **Chat & Notifications:**
    - Draggable and expandable real-time chat widget for direct and group chats with typing indicators, read receipts, emoji picker, reactions, and message editing/deletion.
    - Friend system with nickname search, friend requests, user blocking, and direct media card recommendations.
