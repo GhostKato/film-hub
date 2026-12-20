@@ -7,7 +7,8 @@
         @click="$emit('toggle-all')"
         :title="isAllSelected ? $t('chat.unselect_all') : $t('chat.select_all')"
       >
-        {{ isAllSelected ? '☑' : '☐' }}
+        <CheckSquare v-if="isAllSelected" :size="15" />
+        <Square v-else :size="15" />
       </button>
 
       <button
@@ -16,7 +17,7 @@
         @click="handleClear"
         :title="$t('chat.unselect_all')"
       >
-        ✕
+        <X :size="15" />
       </button>
 
       <button
@@ -26,7 +27,8 @@
         :class="{ active: isBroadcastOpen }"
         @click="isBroadcastOpen = !isBroadcastOpen"
       >
-        📢 {{ $t('chat.broadcast_btn') }} ({{ selectedCount }})
+        <Megaphone :size="14" />
+        <span>{{ $t('chat.broadcast_btn') }} ({{ selectedCount }})</span>
       </button>
 
       <button
@@ -36,7 +38,8 @@
         :class="{ active: isBroadcastOpen }"
         @click="toggleDirectBulk"
       >
-        💬 {{ $t('chat.broadcast_direct_type') }} ({{ selectedCount }})
+        <MessageSquare :size="14" />
+        <span>{{ $t('chat.broadcast_direct_type') }} ({{ selectedCount }})</span>
       </button>
 
       <button
@@ -46,7 +49,8 @@
         :disabled="isSubmitting"
         @click="$emit('create-group')"
       >
-        👥 {{ $t('chat.group_chats') }} ({{ selectedCount }})
+        <Users :size="14" />
+        <span>{{ $t('chat.group_chats') }} ({{ selectedCount }})</span>
       </button>
     </div>
 
@@ -61,7 +65,8 @@
           :class="{ active: modeType === 'direct' }"
           @click="modeType = 'direct'"
         >
-          💬 {{ $t('chat.broadcast_direct_type') }}
+          <MessageSquare :size="13" />
+          <span>{{ $t('chat.broadcast_direct_type') }}</span>
         </button>
         <button
           type="button"
@@ -69,7 +74,8 @@
           :class="{ active: modeType === 'system' }"
           @click="modeType = 'system'"
         >
-          🔔 {{ $t('chat.broadcast_system_type') }}
+          <Bell :size="13" />
+          <span>{{ $t('chat.broadcast_system_type') }}</span>
         </button>
       </div>
 
@@ -107,6 +113,7 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import { Megaphone, CheckSquare, Square, X, MessageSquare, Users, Bell } from 'lucide-vue-next'
 
 const props = defineProps<{
   selectedCount: number
@@ -182,6 +189,10 @@ const submit = () => {
 
 .action-pill {
   flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   padding: 6px 10px;
   border-radius: 8px;
   border: 1px solid var(--glass-border);
@@ -194,6 +205,11 @@ const submit = () => {
   overflow: hidden;
   text-overflow: ellipsis;
   transition: all 0.2s ease;
+}
+
+.action-pill svg,
+.type-pill svg {
+  flex-shrink: 0;
 }
 
 .action-pill:hover,
@@ -245,6 +261,10 @@ const submit = () => {
 
 .type-pill {
   flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   padding: 5px 8px;
   border-radius: 8px;
   border: 1px solid var(--glass-border);

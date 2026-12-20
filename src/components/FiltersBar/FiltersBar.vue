@@ -16,7 +16,7 @@
           v-model="query"
         />
         <IButton v-if="query !== ''" variant="small-clean-btn" @click="clearQuery">
-          <XIcon />
+          <X :size="18" />
         </IButton>
       </div>
 
@@ -34,7 +34,7 @@ import type { FiltersType } from '@/types/filter'
 
 import IButton from '../IButton/IButton.vue'
 import ISelect from '../ISelect/ISelect.vue'
-import XIcon from '../icons/XIcon.vue'
+import { X } from 'lucide-vue-next'
 
 const { t } = useI18n()
 const route = useRoute()

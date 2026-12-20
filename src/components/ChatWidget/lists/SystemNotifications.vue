@@ -33,7 +33,9 @@
             <h4>{{ item.title || item.name }}</h4>
             <p class="sub">{{ $t('chat.released_today') }}</p>
           </div>
-          <button class="close-mini" @click.stop="mediaStore.removeRelease(item)">✕</button>
+          <button class="close-mini" @click.stop="mediaStore.removeRelease(item)">
+            <X :size="15" />
+          </button>
         </div>
       </div>
 
@@ -74,7 +76,9 @@
             </div>
           </div>
 
-          <button class="close-mini" @click.stop="chatStore.removeSystemItem(msg.id)">✕</button>
+          <button class="close-mini" @click.stop="chatStore.removeSystemItem(msg.id)">
+            <X :size="15" />
+          </button>
         </div>
       </div>
 
@@ -91,6 +95,7 @@ import { useRouter } from 'vue-router'
 import { useMediaStore } from '@/stores/media'
 import { useChatStore } from '@/stores/chat'
 import { getImageUrl } from '@/utils/getImageUrl'
+import { X } from 'lucide-vue-next'
 
 defineEmits<{
   (e: 'close'): void

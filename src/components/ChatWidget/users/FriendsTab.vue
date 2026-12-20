@@ -45,14 +45,14 @@
               class="action-btn red-mini-btn"
               @click="friendsStore.acceptRequest(req.friendshipId)"
             >
-              ✔
+              <Check :size="15" />
             </button>
 
             <button
               class="action-btn red-mini-btn"
               @click="friendsStore.declineOrRemove(req.friendshipId)"
             >
-              ✕
+              <X :size="15" />
             </button>
           </div>
         </div>
@@ -89,6 +89,7 @@ import UserSearchInput from './UserSearchInput.vue'
 import UserBadge from './UserBadge.vue'
 import UserCard from './UserCard.vue'
 import BulkSelectionBar from './BulkSelectionBar.vue'
+import { Check, X } from 'lucide-vue-next'
 
 const friendsStore = useFriendsStore()
 const chatStore = useChatStore()
@@ -240,6 +241,9 @@ const getUnreadForFriend = (friendUid: string) => {
 }
 
 .red-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 28px;
   height: 28px;
   border-radius: 8px;

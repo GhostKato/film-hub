@@ -5,11 +5,7 @@
     @click="toggleWidget"
     :title="$t('chat.open_widget')"
   >
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
-      <path
-        d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.2L4 17.2V4h16v12z"
-      />
-    </svg>
+    <MessageSquare :size="24" />
     <span v-if="chatStore.totalUnreadCount > 0" class="unread-badge">
       {{ chatStore.totalUnreadCount > 99 ? '99+' : chatStore.totalUnreadCount }}
     </span>
@@ -18,6 +14,7 @@
 
 <script setup lang="ts">
 import { useChatStore } from '@/stores/chat'
+import { MessageSquare } from 'lucide-vue-next'
 
 const chatStore = useChatStore()
 

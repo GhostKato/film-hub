@@ -26,13 +26,21 @@
   <div class="small-btn-container" v-else>
     <div class="small-btn-item">
       <IButton variant="small-btn-collection" @click.stop="toggleFavorite(media)">
-        <FavoriteIcon :class="{ active: isFavorite(media.id) }" />
+        <Heart
+          :size="22"
+          :fill="isFavorite(media.id) ? 'currentColor' : 'none'"
+          :class="{ active: isFavorite(media.id) }"
+        />
       </IButton>
     </div>
 
     <div class="small-btn-item">
       <IButton variant="small-btn-collection" @click.stop="toggleWatchLater(media)">
-        <WatchLaterIcon :class="{ active: isWatchLater(media.id) }" />
+        <MonitorPlay
+          :size="22"
+          :fill="isWatchLater(media.id) ? 'currentColor' : 'none'"
+          :class="{ active: isWatchLater(media.id) }"
+        />
       </IButton>
     </div>
   </div>
@@ -42,8 +50,7 @@
 import { computed } from 'vue'
 import { useMediaStore } from '@/stores/media'
 import IButton from '@/components/IButton/IButton.vue'
-import FavoriteIcon from '../icons/FavoriteIcon.vue'
-import WatchLaterIcon from '../icons/WatchLaterIcon.vue'
+import { Heart, MonitorPlay } from 'lucide-vue-next'
 import type { FirebaseItemType } from '@/types/media'
 
 const { media, variant = 'compact' } = defineProps<{

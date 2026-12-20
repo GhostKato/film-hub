@@ -11,7 +11,7 @@
         </div>
 
         <div class="glass-card modal-content">
-          <IButton @click="modalStore.close('auth')" variant="close"><XIcon /></IButton>
+          <IButton @click="modalStore.close('auth')" variant="close"><X :size="20" /></IButton>
           <div class="switch-buttons" v-if="authStore.mode !== 'edit'">
             <IButton
               variant="auth-nav-btn"
@@ -44,7 +44,7 @@ import { useAuthStore } from '@/stores/auth'
 import IForm from './IForm.vue'
 import IButton from '../IButton/IButton.vue'
 import ILogo from '../ILogo/ILogo.vue'
-import XIcon from '../icons/XIcon.vue'
+import { X } from 'lucide-vue-next'
 import { autoClose } from '@/utils/autoClose'
 
 const modalStore = useModalStore()

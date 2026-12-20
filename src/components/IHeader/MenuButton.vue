@@ -1,12 +1,12 @@
 <template>
   <IButton @click="toggleMenu" variant="menu-btn">
-    <MenuIcon />
+    <Menu :size="28" />
   </IButton>
 </template>
 
 <script setup lang="ts">
 import { useModalStore } from '@/stores/modal'
-import MenuIcon from '@/components/icons/MenuIcon.vue'
+import { Menu } from 'lucide-vue-next'
 import IButton from '@/components/IButton/IButton.vue'
 
 const modalStore = useModalStore()

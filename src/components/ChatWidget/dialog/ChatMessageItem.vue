@@ -36,21 +36,21 @@
           @click="startEditing"
           :title="$t('chat.edit_message')"
         >
-          ✏️
+          <Pencil :size="13" />
         </button>
         <button
           class="del-btn"
           @click="$emit('delete-for-me', msg.id)"
           :title="$t('chat.delete_for_me')"
         >
-          🧹
+          <Eraser :size="13" />
         </button>
         <button
           class="del-btn"
           @click="$emit('delete-for-everyone', msg.id)"
           :title="$t('chat.delete_for_everyone')"
         >
-          🗑️
+          <Trash2 :size="13" />
         </button>
       </div>
     </div>
@@ -94,9 +94,11 @@
           :disabled="!editingText.trim()"
           @click="saveEditing"
         >
-          ✔
+          <Check :size="13" />
         </button>
-        <button type="button" class="inline-btn cancel" @click="cancelEditing">✕</button>
+        <button type="button" class="inline-btn cancel" @click="cancelEditing">
+          <X :size="13" />
+        </button>
       </div>
     </div>
 
@@ -127,6 +129,7 @@ import type { ChatMessage, SharedMediaCard } from '../../../types/chat'
 import type { FirebaseItemType } from '../../../types/media'
 import CollectionButtons from '../../../components/CollectionButtons/CollectionButtons.vue'
 import MessageReactions from './MessageReactions.vue'
+import { Pencil, Eraser, Trash2, Check, X } from 'lucide-vue-next'
 
 const props = defineProps<{
   msg: ChatMessage

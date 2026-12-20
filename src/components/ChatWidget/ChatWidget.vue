@@ -59,10 +59,11 @@
               @click="chatStore.isExpanded = !chatStore.isExpanded"
               :title="chatStore.isExpanded ? $t('chat.collapse') : $t('chat.expand')"
             >
-              {{ chatStore.isExpanded ? '⤡' : '⤢' }}
+              <Minimize2 v-if="chatStore.isExpanded" :size="16" />
+              <Maximize2 v-else :size="16" />
             </button>
             <button class="icon-btn" @click="closeChatWidget">
-              <XIcon width="20" height="20" />
+              <X :size="20" />
             </button>
           </div>
         </div>
@@ -141,7 +142,7 @@ import FriendsTab from './users/FriendsTab.vue'
 import AllUsersTab from './users/AllUsersTab.vue'
 import ChatTab from './dialog/ChatTab.vue'
 import AllChatTab from './lists/AllChatTab.vue'
-import XIcon from '@/components/icons/XIcon.vue'
+import { Maximize2, Minimize2, X } from 'lucide-vue-next'
 
 const authStore = useAuthStore()
 const chatStore = useChatStore()

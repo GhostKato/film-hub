@@ -3,7 +3,7 @@
     <IButton to="/"> <ILogo /> </IButton>
     <nav class="nav">
       <IButton to="/filter-search" variant="header-link">
-        <SearchIcon />
+        <Search :size="24" />
       </IButton>
       <IButton to="/movies" variant="header-link"> {{ $t('header.movies') }} </IButton>
       <IButton to="/series" variant="header-link"> {{ $t('header.series') }} </IButton>
@@ -24,7 +24,7 @@
 <script setup lang="ts">
 import ILogo from '../ILogo/ILogo.vue'
 import IButton from '../IButton/IButton.vue'
-import SearchIcon from '../icons/SearchIcon.vue'
+import { Search } from 'lucide-vue-next'
 import MenuButton from './MenuButton.vue'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute } from 'vue-router'

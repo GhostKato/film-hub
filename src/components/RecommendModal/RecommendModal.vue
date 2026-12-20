@@ -3,7 +3,7 @@
     <div class="rec-backdrop" @click.self="$emit('close')">
       <div class="rec-modal">
         <button class="close-btn" @click="$emit('close')">
-          <XIcon width="20" height="20" />
+          <X :size="20" />
         </button>
 
         <h3 class="rec-title">{{ $t('chat.recommend_modal_title') }}</h3>
@@ -85,7 +85,7 @@ import { useChatStore } from '@/stores/chat'
 import { notificationStore } from '@/stores/notifications'
 import { getImageUrl } from '@/utils/getImageUrl'
 import type { SharedMediaCard } from '@/types/chat'
-import XIcon from '@/components/icons/XIcon.vue'
+import { X } from 'lucide-vue-next'
 import UserBadge from '@/components/ChatWidget/users/UserBadge.vue'
 
 const props = defineProps<{

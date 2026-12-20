@@ -21,7 +21,7 @@
         :variant="isBigSearchBar ? 'big-clean-btn' : 'small-clean-btn'"
         @click="clearSearch"
       >
-        <XIcon />
+        <X :size="20" />
       </IButton>
     </div>
 
@@ -34,7 +34,7 @@
         {{ $t('search_bar.button') }}
       </template>
       <template v-else>
-        <SearchIcon />
+        <Search :size="18" />
       </template>
     </IButton>
   </div>
@@ -46,8 +46,7 @@ import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import IButton from '@/components/IButton/IButton.vue'
 import { useSearchStore } from '@/stores/search'
-import SearchIcon from '../icons/SearchIcon.vue'
-import XIcon from '../icons/XIcon.vue'
+import { Search, X } from 'lucide-vue-next'
 import ISelect from '../ISelect/ISelect.vue'
 
 const searchStore = useSearchStore()

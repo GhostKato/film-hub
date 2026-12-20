@@ -9,13 +9,16 @@
       @input="handleTyping"
     />
     <EmojiPickerPopover ref="emojiPickerRef" @select="insertEmoji" />
-    <button type="submit" class="send-btn" :disabled="!draft.trim()">➤</button>
+    <button type="submit" class="send-btn" :disabled="!draft.trim()">
+      <SendHorizontal :size="16" />
+    </button>
   </form>
 </template>
 
 <script setup lang="ts">
 import { ref, onUnmounted } from 'vue'
 import EmojiPickerPopover from './EmojiPickerPopover.vue'
+import { SendHorizontal } from 'lucide-vue-next'
 
 const emit = defineEmits<{
   (e: 'send', text: string): void
@@ -98,6 +101,9 @@ onUnmounted(() => {
   background-color: var(--glass-modal);
 }
 .send-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 40px;
   flex-shrink: 0;
   border-radius: 8px;

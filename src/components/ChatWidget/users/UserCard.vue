@@ -28,7 +28,7 @@
           @click="isProfileOpen = !isProfileOpen"
           :title="$t('chat.user_card_btn')"
         >
-          👤
+          <User :size="14" />
         </button>
       </div>
     </div>
@@ -53,14 +53,14 @@
             class="drawer-btn red-glass-btn"
             @click="friendsStore.addFriend(user.uid)"
           >
-            ➕ {{ $t('chat.add_friend') }}
+            <UserPlus :size="14" /> {{ $t('chat.add_friend') }}
           </button>
           <button
             v-else-if="friendship.status === 'accepted'"
             class="drawer-btn red-glass-btn"
             @click="friendsStore.declineOrRemove(friendship.id)"
           >
-            ✕ {{ $t('chat.remove_friend') }}
+            <UserMinus :size="14" /> {{ $t('chat.remove_friend') }}
           </button>
           <span v-else class="pending-tag">{{ $t('chat.request_pending') }}</span>
 
@@ -72,10 +72,10 @@
             "
           >
             <button v-if="!isBlockedByMe" class="drawer-btn red-glass-btn" @click="handleBlock">
-              🚫 {{ $t('chat.block_user') }}
+              <Ban :size="14" /> {{ $t('chat.block_user') }}
             </button>
             <button v-else class="drawer-btn red-glass-btn active" @click="handleUnblock">
-              🔓 {{ $t('chat.unblock_user') }}
+              <Unlock :size="14" /> {{ $t('chat.unblock_user') }}
             </button>
           </template>
         </div>
@@ -85,7 +85,7 @@
           class="drawer-btn red-glass-btn full-width-btn"
           @click="toggleRightsPanel"
         >
-          ⚙ {{ $t('chat.edit_rights') }}
+          <Settings :size="15" /> {{ $t('chat.edit_rights') }}
         </button>
       </div>
 
@@ -143,6 +143,7 @@ import { blockUser, unblockUser, updateUserRoleAndPermissions } from '@/api/user
 import { notificationStore } from '@/stores/notifications'
 import UserBadge from './UserBadge.vue'
 import ISelect from '@/components/ISelect/ISelect.vue'
+import { User, UserPlus, UserMinus, Ban, Unlock, Settings } from 'lucide-vue-next'
 
 const props = withDefaults(
   defineProps<{

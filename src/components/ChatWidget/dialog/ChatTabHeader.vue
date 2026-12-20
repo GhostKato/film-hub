@@ -18,7 +18,7 @@
           @click="$emit('toggle-edit')"
           :title="$t('chat.edit_chat_mode')"
         >
-          ✏️
+          <Pencil :size="15" />
         </button>
 
         <button
@@ -27,7 +27,7 @@
           @click="$emit('clear-chat')"
           :title="$t('chat.clear_history')"
         >
-          🧹
+          <Eraser :size="15" />
         </button>
 
         <button
@@ -37,7 +37,8 @@
           @click="handleLeaveClick"
           :title="$t('chat.leave_group')"
         >
-          {{ isConfirmingLeave ? `🚪 ${$t('chat.leave_group_confirm')}` : '🚪' }}
+          <LogOut :size="15" />
+          <span v-if="isConfirmingLeave">{{ $t('chat.leave_group_confirm') }}</span>
         </button>
       </div>
 
@@ -57,6 +58,7 @@
 import { ref, onUnmounted } from 'vue'
 import type { UserProfile } from '@/types/chat'
 import UserBadge from '../users/UserBadge.vue'
+import { Pencil, Eraser, LogOut } from 'lucide-vue-next'
 
 defineProps<{
   peerProfile: UserProfile | null
@@ -162,7 +164,11 @@ onUnmounted(() => {
   border-right: 1px solid var(--glass-border);
 }
 .header-action-btn {
-  padding: 4px 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 8px;
   border-radius: 8px;
   border: 1px solid var(--glass-border);
   background-color: var(--glass-bg-light);

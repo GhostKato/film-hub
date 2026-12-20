@@ -7,14 +7,32 @@
       :class="item.type"
       @click="notificationStore.removeNotification(item.id)"
     >
-      <div class="icon">{{ item.icon }}</div>
+      <div class="icon">
+        <component :is="getIconComponent(item.type)" :size="26" :stroke-width="2.5" />
+      </div>
       <div class="text">{{ item.message }}</div>
     </div>
   </transition-group>
 </template>
 
 <script setup lang="ts">
+import { Check, Info, Plus, Minus, X } from 'lucide-vue-next'
 import { notificationStore } from '@/stores/notifications'
+
+const getIconComponent = (type?: string) => {
+  switch (type) {
+    case 'success':
+      return Check
+    case 'added':
+      return Plus
+    case 'removed':
+      return Minus
+    case 'error':
+      return X
+    default:
+      return Info
+  }
+}
 </script>
 
 <style scoped>
@@ -46,7 +64,10 @@ import { notificationStore } from '@/stores/notifications'
   cursor: pointer;
 }
 .icon {
-  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   opacity: 0.9;
 }
 .success {
@@ -56,7 +77,6 @@ import { notificationStore } from '@/stores/notifications'
     inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 .success .icon {
-  font-size: 30px;
   color: var(--color-green);
 }
 .info {
@@ -66,7 +86,6 @@ import { notificationStore } from '@/stores/notifications'
     inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 .info .icon {
-  font-size: 40px;
   color: var(--color-blue);
 }
 .added {
@@ -76,8 +95,6 @@ import { notificationStore } from '@/stores/notifications'
     inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 .added .icon {
-  font-size: 40px;
-  font-weight: 900;
   color: var(--color-green);
 }
 .removed {
@@ -87,8 +104,6 @@ import { notificationStore } from '@/stores/notifications'
     inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 .removed .icon {
-  font-size: 40px;
-  font-weight: 900;
   color: var(--color-red);
 }
 .error {
@@ -96,6 +111,9 @@ import { notificationStore } from '@/stores/notifications'
     0 12px 28px rgba(0, 0, 0, 0.75),
     0 0 14px var(--color-shadow-red),
     inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  color: var(--color-red);
+}
+.error .icon {
   color: var(--color-red);
 }
 .pop-enter-from {

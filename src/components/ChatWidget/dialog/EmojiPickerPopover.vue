@@ -23,13 +23,14 @@
       :title="$t('chat.emoji_picker')"
       @click="isOpen = !isOpen"
     >
-      😊
+      <Smile :size="18" />
     </button>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+import { Smile } from 'lucide-vue-next'
 
 const CHAT_EMOJIS = [
   '😀',
