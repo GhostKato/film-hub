@@ -9,7 +9,7 @@
         <h1 class="main-title">{{ $t('home_page.title') }}</h1>
         <SearchBar />
       </div>
-      <IFooter />
+      <IFooter class="home-footer" :class="{ visible: visibilityMainHello }" />
     </div>
   </div>
 </template>
@@ -107,6 +107,14 @@ onUnmounted(() => {
   font-weight: bold;
   text-align: center;
 }
+.home-footer {
+  opacity: 0;
+  transition: opacity 1.1s ease-in-out;
+}
+.home-footer.visible {
+  opacity: 1;
+}
+
 @media (min-width: 768px) {
   .main-title {
     font-size: 35px;

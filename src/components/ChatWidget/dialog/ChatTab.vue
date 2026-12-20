@@ -257,6 +257,6 @@ watch(
   gap: 10px;
   background:
     linear-gradient(180deg, rgba(8, 4, 4, 0.82) 0%, rgba(8, 4, 4, 0.88) 100%),
-    url('/chat-bg.jpg') center / cover no-repeat;
+    url('@/assets/images/chat-bg.jpg') center / cover no-repeat;
 }
 </style>
