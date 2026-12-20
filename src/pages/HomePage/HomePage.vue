@@ -71,53 +71,78 @@ onUnmounted(() => {
 <style scoped>
 .container {
   position: relative;
+  width: 100%;
   height: calc(100vh - 100px);
-  background-color: var(--color-black);
   overflow: hidden;
 }
 
 .background-image {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  z-index: 2;
+  width: 100%;
   height: 100%;
-  background-image: url('@/assets/images/background.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-.main-hello {
-  position: relative;
-  z-index: 25;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
+  padding-top: clamp(6px, 1.4vh, 22px);
+  background: url('@/assets/images/background.jpg') center / cover no-repeat;
+}
+
+.main-hello {
+  position: relative;
+  z-index: 15;
   flex: 1;
-  padding: 12px 20px 24px;
+  width: 100%;
+  max-width: 780px;
+  padding: clamp(4px, 1vh, 16px) 16px clamp(14px, 3vh, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
   opacity: 0;
   transition: opacity 1.1s ease-in-out;
 }
+
 .main-hello.visible {
   opacity: 1;
 }
+
 .main-title {
-  font-size: 25px;
-  font-weight: bold;
+  margin: 0;
   text-align: center;
+  font-size: clamp(22px, 2.3vw, 38px);
+  font-weight: 800;
+  color: var(--color-white);
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.95),
+    0 0 24px rgba(0, 0, 0, 0.85);
 }
+
 .home-footer {
+  width: 100%;
   opacity: 0;
   transition: opacity 1.1s ease-in-out;
 }
+
 .home-footer.visible {
   opacity: 1;
 }
 
-@media (min-width: 768px) {
+/* Адаптация под Full HD (1920x1080) с панелью задач и шапкой браузера */
+@media (max-height: 960px) and (min-width: 1024px) {
+  .background-image {
+    padding-top: 4px;
+  }
+
+  .main-hello {
+    padding-top: 0;
+    padding-bottom: 18px;
+    margin-top: -12px;
+  }
+
   .main-title {
-    font-size: 35px;
+    font-size: clamp(24px, 2vw, 32px);
   }
 }
 </style>
