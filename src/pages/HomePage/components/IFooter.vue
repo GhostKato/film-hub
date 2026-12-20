@@ -8,7 +8,7 @@
     >
       <img :src="ghostLogo" alt="GhostKato" class="author-logo" />
       <span class="author-text">
-        Developed by <strong>GhostKato</strong> &copy; {{ currentYear }}
+        Developed by <strong>GhostKato</strong> &copy; {{ yearLabel }}
       </span>
     </a>
   </footer>
@@ -16,7 +16,10 @@
 
 <script setup lang="ts">
 import ghostLogo from '@/assets/images/logo_dev_2d_transp.png'
+
+const START_YEAR = 2025
 const currentYear = new Date().getFullYear()
+const yearLabel = currentYear > START_YEAR ? `${START_YEAR}–${currentYear}` : `${START_YEAR}`
 </script>
 
 <style scoped>
