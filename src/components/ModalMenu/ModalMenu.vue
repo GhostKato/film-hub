@@ -127,8 +127,8 @@ autoClose('menu')
   align-items: center;
   gap: 12px;
   background:
-    radial-gradient(circle at 12% 0%, rgba(159, 27, 25, 0.24) 0%, transparent 48%),
-    radial-gradient(circle at 92% 100%, rgba(25, 85, 235, 0.18) 0%, transparent 52%),
+    radial-gradient(circle at 14% 0%, rgba(159, 27, 25, 0.25) 0%, transparent 50%),
+    radial-gradient(circle at 90% 100%, rgba(159, 27, 25, 0.14) 0%, transparent 55%),
     var(--glass-modal);
   backdrop-filter: blur(24px) saturate(165%);
   -webkit-backdrop-filter: blur(24px) saturate(165%);

@@ -119,7 +119,7 @@ const systemPreviewText = computed(() => {
   }
   const releases = mediaStore.releaseList()
   if (releases.length) {
-    return `${t('modal_release.title')}: ${releases.length}`
+    return `${t('modal_release.title')} ${releases.length}`
   }
   return t('notification_message.release_empty_info')
 })
