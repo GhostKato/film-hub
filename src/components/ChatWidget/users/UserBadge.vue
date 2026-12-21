@@ -95,12 +95,6 @@ const roleLabel = computed(() => {
 })
 </script>
 <style scoped>
-.identity-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
 .top-row {
   display: flex;
   align-items: center;

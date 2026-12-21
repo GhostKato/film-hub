@@ -73,7 +73,6 @@
     "tab_friends": "Друзья",
     "select_friend_hint": "Выберите друга из списка слева, чтобы начать диалог",
     "close_chat": "Закрыть чат",
-    "write_selected": "Написать ({count})",
     "group_chats": "Общий чат",
     "group_chat_default": "Общий чат",
     "participants_count": "Участников: {count}",
@@ -103,7 +102,6 @@
     "delete_for_everyone": "Удалить у всех",
     "recommended_badge": "Рекомендация",
     "message_placeholder": "Написать сообщение...",
-    "filter_users_placeholder": "Фильтр по нику или email...",
     "select_all": "Выбрать всех",
     "unselect_all": "Снять выбор",
     "broadcast_title_placeholder": "Заголовок сообщения...",
@@ -112,9 +110,7 @@
     "send_to_selected": "Отправить выбранным ({count})",
     "all_broadcast_sent": "Системная рассылка отправлена",
     "friends_broadcast_sent": "Друзьям отправлено",
-    "write_direct": "Написать лично",
     "edit_rights": "Управление ролью и правами",
-    "delete_user_db": "Удалить данные пользователя из БД",
     "role_label": "Роль",
     "perm_canSeeAllUsers": "Просмотр всех пользователей",
     "perm_canSendSystemMessages": "Отправка системных сообщений",
@@ -129,8 +125,6 @@
     "leave_group": "Покинуть групповой чат",
     "leave_group_confirm": "Выйти?",
     "save_rights": "Сохранить права",
-    "confirm_delete_user": "Удалить аккаунт {name} из базы данных?",
-    "user_deleted_notice": "Данные пользователя удалены",
     "recommend_modal_title": "Рекомендовать друзьям",
     "search_friend_placeholder": "Поиск среди друзей...",
     "recommend_comment_placeholder": "Добавить комментарий (необязательно)...",
@@ -143,9 +137,7 @@
     "request_pending": "Заявка отправлена",
     "block_user": "Заблокировать",
     "unblock_user": "Разблокировать",
-    "group_send_btn": "Групповая отправка",
     "broadcast_btn": "Рассылка",
-    "cancel_group_send": "Отменить рассылку",
     "broadcast_direct_type": "Личное",
     "broadcast_system_type": "Системное",
     "today": "Сегодня",
@@ -173,7 +165,7 @@
     "thriller": "Триллеры",
     "war": "Военные",
     "western": "Вестерны",
-    "romance": "Романтичиские",
+    "romance": "Романтические",
     "animation": "Анимационные",
     "all_years": "Все года",
     "placeholder": "Поиск по каталогу...",
@@ -190,8 +182,8 @@
     "button": "Поиск"
   },
   "pagination": {
-    "previous": "Предыдущяя",
-    "next": "Следующяя"
+    "previous": "Предыдущая",
+    "next": "Следующая"
   },
   "media_list": {
     "not_found": "Ничего не найдено!",
@@ -237,8 +229,8 @@
     "removed_favorite_success": "Медиа удалено с избранных!",
     "added_watch_later_success": "Медиа добавлено в посмотреть позже!",
     "removed_watch_later_success": "Медиа удалено с посмотреть позже!",
-    "user_collection_error": "Помилка завантаження колекції користувача!",
-    "recommended_collection_error": "Помилка завантаження колекції рекомендовані!",
+    "user_collection_error": "Ошибка загрузки коллекции пользователя!",
+    "recommended_collection_error": "Ошибка загрузки рекомендованной коллекции!",
     "slider_data_error": "Не удалось загрузить данные слайдера!",
     "media_error": "Ошибка загрузки данных медиа!",
     "multi_search_error": "Ошибка мульти поиска!",
@@ -256,7 +248,7 @@
     "logout_error": "Ошибка при выходе!",
     "updated_profile_success": "Данные пользователя были успешно обновлены!",
     "updated_profile_user_info": "Изменения в любом поле должны быть подтверждены действующим паролем! При изменении почты, вы должны указать настоящую почту, так как письмо будет отправлено для подтверждения изменений!",
-    "updated_profile_guest_info": "Чтобы изменить данные профиля, вам нужно ввойти в свой аккаунт!",
+    "updated_profile_guest_info": "Чтобы изменить данные профиля, вам нужно войти в свой аккаунт!",
     "updated_profile_error": "Ошибка обновления данных пользователя!"
   }
 }
