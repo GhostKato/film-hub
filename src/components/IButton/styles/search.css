@@ -15,24 +15,29 @@
 
 .big-clean-btn {
   position: absolute;
-  right: -3px;
-  top: -1px;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
   background: transparent;
   border: none;
   cursor: pointer;
-  font-size: 18px;
-  padding: 8px 12px;
+  padding: 8px 10px;
 }
 
 .small-clean-btn {
   position: absolute;
-  right: -7px;
-  top: -5px;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
   background: transparent;
   border: none;
   cursor: pointer;
-  font-size: 18px;
-  padding: 8px 12px;
+  padding: 6px 8px;
+}
+
+.big-clean-btn:active:not(.is-disabled):not(:disabled),
+.small-clean-btn:active:not(.is-disabled):not(:disabled) {
+  transform: translateY(-50%) scale(0.92);
 }
 
 @media (min-width: 768px) {
@@ -45,14 +50,6 @@
     width: 34px;
     height: 34px;
   }
-
-  .big-clean-btn {
-    right: -3px;
-    top: 4px;
-  }
-  .small-clean-btn {
-    top: -5px;
-  }
 }
 
 @media (min-width: 1024px) {
@@ -60,19 +57,11 @@
     width: 36px;
     height: 36px;
   }
-
-  .small-clean-btn {
-    top: -4px;
-  }
 }
 
 @media (min-width: 2560px) {
   .small-search-btn {
     width: 43px;
     height: 43px;
-  }
-
-  .small-clean-btn {
-    top: 1px;
   }
 }
