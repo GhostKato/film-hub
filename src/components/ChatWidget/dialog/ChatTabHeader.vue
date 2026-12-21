@@ -11,16 +11,7 @@
     </div>
 
     <div class="chat-head-right">
-      <div class="edit-mode-group">
-        <button
-          v-if="!isEditMode && hasMyMessages"
-          class="header-action-btn edit-toggle-btn"
-          @click="$emit('toggle-edit')"
-          :title="$t('chat.edit_chat_mode')"
-        >
-          <Pencil :size="15" />
-        </button>
-
+      <div v-if="hasMessages || isGroup" class="edit-mode-group">
         <button
           v-if="hasMessages"
           class="header-action-btn danger-action"
@@ -44,11 +35,10 @@
 
       <button
         class="header-action-btn close-chat-btn"
-        :class="{ 'finish-edit-state': isEditMode }"
-        @click="isEditMode ? $emit('toggle-edit') : $emit('close-chat')"
-        :title="isEditMode ? $t('chat.finish_edit') : $t('chat.close_chat')"
+        @click="$emit('close-chat')"
+        :title="$t('chat.close_chat')"
       >
-        {{ isEditMode ? $t('chat.finish_edit_short') : $t('chat.close_chat') }}
+        {{ $t('chat.close_chat') }}
       </button>
     </div>
   </div>
@@ -58,20 +48,17 @@
 import { ref, onUnmounted } from 'vue'
 import type { UserProfile } from '@/types/chat'
 import UserBadge from '../users/UserBadge.vue'
-import { Pencil, Eraser, LogOut } from 'lucide-vue-next'
+import { Eraser, LogOut } from 'lucide-vue-next'
 
 defineProps<{
   peerProfile: UserProfile | null
   isGroup: boolean
   groupTitle: string
   participantsCount: number
-  isEditMode: boolean
-  hasMyMessages: boolean
   hasMessages: boolean
 }>()
 
 const emit = defineEmits<{
-  (e: 'toggle-edit'): void
   (e: 'clear-chat'): void
   (e: 'leave-group'): void
   (e: 'close-chat'): void
@@ -192,13 +179,8 @@ onUnmounted(() => {
   box-shadow: none;
   transition-duration: 0.08s;
 }
-.edit-toggle-btn.active {
-  background-color: var(--glass-green);
-  border-color: var(--glass-border-bright);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
-}
 .danger-action {
-  background-color: var(--glass-red-soft);
+  background-color: var(--glass-bg-light);
 }
 .danger-action:hover,
 .leave-group-btn.confirming {
@@ -213,10 +195,10 @@ onUnmounted(() => {
   text-align: center;
   font-weight: 700;
   margin-left: 2px;
+  background-color: var(--glass-red-soft);
 }
-.close-chat-btn.finish-edit-state {
-  background-color: var(--glass-green);
+.close-chat-btn:hover {
+  background-color: var(--glass-red);
   border-color: var(--glass-border-bright);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 </style>

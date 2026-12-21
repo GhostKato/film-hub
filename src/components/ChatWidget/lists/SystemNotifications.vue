@@ -34,7 +34,7 @@
             <p class="sub">{{ $t('chat.released_today') }}</p>
           </div>
           <button class="close-mini" @click.stop="mediaStore.removeRelease(item)">
-            <X :size="15" />
+            <Trash2 :size="15" />
           </button>
         </div>
       </div>
@@ -77,7 +77,7 @@
           </div>
 
           <button class="close-mini" @click.stop="chatStore.removeSystemItem(msg.id)">
-            <X :size="15" />
+            <Trash2 :size="15" />
           </button>
         </div>
       </div>
@@ -95,7 +95,7 @@ import { useRouter } from 'vue-router'
 import { useMediaStore } from '@/stores/media'
 import { useChatStore } from '@/stores/chat'
 import { getImageUrl } from '@/utils/getImageUrl'
-import { X } from 'lucide-vue-next'
+import { Trash2 } from 'lucide-vue-next'
 
 defineEmits<{
   (e: 'close'): void
@@ -255,6 +255,7 @@ const formatTime = (ts: number) =>
 }
 
 .sys-card.clickable {
+  align-items: center;
   cursor: pointer;
 }
 
@@ -288,6 +289,10 @@ const formatTime = (ts: number) =>
 .card-body {
   flex: 1;
   min-width: 0;
+}
+
+.card-body h4 {
+  margin: 0;
 }
 
 .sys-meta {
@@ -334,6 +339,10 @@ const formatTime = (ts: number) =>
 }
 
 .close-mini {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: transparent;
   border: none;
   color: var(--color-light-grey);

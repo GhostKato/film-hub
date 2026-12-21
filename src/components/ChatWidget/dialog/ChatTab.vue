@@ -7,10 +7,7 @@
       :is-group="Boolean(chatStore.activeRoom?.isGroup)"
       :group-title="groupTitleText"
       :participants-count="groupMembersList.length"
-      :is-edit-mode="isEditMode"
-      :has-my-messages="hasMyMessages"
       :has-messages="chatStore.activeMessages.length > 0"
-      @toggle-edit="isEditMode = !isEditMode"
       @clear-chat="handleClearChat"
       @leave-group="handleLeaveGroup"
       @close-chat="handleCloseChat"
@@ -30,7 +27,6 @@
           :msg="msg"
           :show-date-divider="shouldShowDateDivider(index)"
           :is-mine="isMyMessage(msg)"
-          :is-edit-mode="isEditMode"
           :is-read-by-others="isMessageReadByOthers(msg)"
           :current-uid="authStore.user?.uid"
           :is-reaction-open="activeReactionMsgId === msg.id"
@@ -71,14 +67,9 @@ const router = useRouter()
 const { t } = useI18n()
 
 const messagesBox = ref<HTMLElement | null>(null)
-const isEditMode = ref(false)
 const activeReactionMsgId = ref<string | null>(null)
 
 const isMyMessage = (msg: ChatMessage) => msg.senderId === authStore.user?.uid
-
-const hasMyMessages = computed(() =>
-  chatStore.activeMessages.some((msg) => !msg.isSystem && msg.senderId === authStore.user?.uid),
-)
 
 const isMessageReadByOthers = (msg: ChatMessage) => {
   const myUid = authStore.user?.uid
@@ -117,6 +108,7 @@ const peerProfile = computed(() => {
     null
   )
 })
+
 const groupMembersList = computed(() => {
   const room = chatStore.activeRoom
   if (!room?.isGroup) return []
@@ -155,17 +147,14 @@ const typingText = computed(() => {
 })
 
 const handleLeaveGroup = async () => {
-  isEditMode.value = false
   await chatStore.leaveCurrentGroupChat()
 }
 
 const handleClearChat = async () => {
-  isEditMode.value = false
   await chatStore.clearCurrentChat()
 }
 
 const handleCloseChat = () => {
-  isEditMode.value = false
   chatStore.closeChat()
 }
 
@@ -176,16 +165,9 @@ const openMedia = (type: 'movie' | 'tv', id: number) => {
 watch(
   () => chatStore.activeChatId,
   () => {
-    isEditMode.value = false
     activeReactionMsgId.value = null
   },
 )
-
-watch(hasMyMessages, (has) => {
-  if (!has && isEditMode.value) {
-    isEditMode.value = false
-  }
-})
 
 watch(
   () => chatStore.activeMessages.length,

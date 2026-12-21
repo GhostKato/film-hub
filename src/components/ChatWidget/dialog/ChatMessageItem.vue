@@ -29,29 +29,47 @@
     <div class="msg-top">
       <span class="msg-author">{{ msg.senderName }}</span>
 
-      <div v-if="isEditMode && isMine" class="msg-controls" @click.stop @dblclick.stop>
-        <button
-          v-if="msg.text"
-          class="del-btn edit"
-          @click="startEditing"
-          :title="$t('chat.edit_message')"
-        >
-          <Pencil :size="13" />
-        </button>
-        <button
-          class="del-btn"
-          @click="$emit('delete-for-me', msg.id)"
-          :title="$t('chat.delete_for_me')"
-        >
-          <Eraser :size="13" />
-        </button>
-        <button
-          class="del-btn"
-          @click="$emit('delete-for-everyone', msg.id)"
-          :title="$t('chat.delete_for_everyone')"
-        >
-          <Trash2 :size="13" />
-        </button>
+      <div v-if="isMine" class="msg-controls-wrap" @click.stop @dblclick.stop>
+        <Transition name="controls-slide" mode="out-in">
+          <button
+            v-if="!isMenuExpanded"
+            key="trigger"
+            type="button"
+            class="del-btn trigger-btn"
+            @click="openControlsMenu"
+            :title="$t('chat.edit_message')"
+          >
+            <Pencil :size="13" />
+          </button>
+
+          <div v-else key="actions" class="msg-controls">
+            <button
+              v-if="msg.text"
+              type="button"
+              class="del-btn edit"
+              @click="handleEditClick"
+              :title="$t('chat.edit_message')"
+            >
+              <Pencil :size="13" />
+            </button>
+            <button
+              type="button"
+              class="del-btn"
+              @click="handleDeleteForMeClick"
+              :title="$t('chat.delete_for_me')"
+            >
+              <Eraser :size="13" />
+            </button>
+            <button
+              type="button"
+              class="del-btn"
+              @click="handleDeleteForEveryoneClick"
+              :title="$t('chat.delete_for_everyone')"
+            >
+              <Trash2 :size="13" />
+            </button>
+          </div>
+        </Transition>
       </div>
     </div>
 
@@ -122,7 +140,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onUnmounted } from 'vue'
+import { ref, computed, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { getImageUrl } from '../../../utils/getImageUrl'
 import type { ChatMessage, SharedMediaCard } from '../../../types/chat'
@@ -135,7 +153,6 @@ const props = defineProps<{
   msg: ChatMessage
   showDateDivider: boolean
   isMine: boolean
-  isEditMode: boolean
   isReadByOthers: boolean
   currentUid?: string
   isReactionOpen: boolean
@@ -155,7 +172,9 @@ const { t, locale } = useI18n()
 const isHovered = ref(false)
 const isEditing = ref(false)
 const editingText = ref('')
+const isMenuExpanded = ref(false)
 let hoverCloseTimer: ReturnType<typeof setTimeout> | null = null
+let menuAutoCloseTimer: ReturnType<typeof setTimeout> | null = null
 
 const myCurrentReaction = computed(() => {
   if (!props.currentUid || !props.msg.reactions) return null
@@ -172,6 +191,41 @@ const clearHoverTimer = () => {
     clearTimeout(hoverCloseTimer)
     hoverCloseTimer = null
   }
+}
+
+const clearMenuTimer = () => {
+  if (menuAutoCloseTimer) {
+    clearTimeout(menuAutoCloseTimer)
+    menuAutoCloseTimer = null
+  }
+}
+
+const closeControlsMenu = () => {
+  clearMenuTimer()
+  isMenuExpanded.value = false
+}
+
+const openControlsMenu = () => {
+  clearMenuTimer()
+  isMenuExpanded.value = true
+  menuAutoCloseTimer = setTimeout(() => {
+    isMenuExpanded.value = false
+  }, 4000)
+}
+
+const handleEditClick = () => {
+  closeControlsMenu()
+  startEditing()
+}
+
+const handleDeleteForMeClick = () => {
+  closeControlsMenu()
+  emit('delete-for-me', props.msg.id)
+}
+
+const handleDeleteForEveryoneClick = () => {
+  closeControlsMenu()
+  emit('delete-for-everyone', props.msg.id)
 }
 
 const onMouseEnter = () => {
@@ -201,6 +255,7 @@ const handleDoubleClick = () => {
 
 onUnmounted(() => {
   clearHoverTimer()
+  clearMenuTimer()
 })
 
 const startEditing = () => {
@@ -219,13 +274,6 @@ const saveEditing = () => {
   emit('edit', props.msg.id, trimmed)
   cancelEditing()
 }
-
-watch(
-  () => props.isEditMode,
-  (active) => {
-    if (!active) cancelEditing()
-  },
-)
 
 const toCollectionMedia = (card: SharedMediaCard): FirebaseItemType => ({
   id: card.id,
@@ -335,21 +383,51 @@ const formattedTime = computed(() =>
   line-height: 1;
   color: var(--color-light-grey);
 }
+.msg-controls-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 16px;
+  overflow: hidden;
+}
 .msg-controls {
   display: flex;
+  align-items: center;
   gap: 6px;
 }
 .del-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: transparent;
   border: none;
   color: var(--color-light-grey);
   font-size: 12px;
   cursor: pointer;
   padding: 0 2px;
-  transition: color 0.2s ease;
+  transition:
+    color 0.2s ease,
+    transform 0.15s ease;
 }
 .del-btn:hover {
   color: var(--color-hover);
+}
+.del-btn:active {
+  transform: scale(0.9);
+}
+.controls-slide-enter-active,
+.controls-slide-leave-active {
+  transition:
+    opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.controls-slide-enter-from {
+  opacity: 0;
+  transform: translateX(12px);
+}
+.controls-slide-leave-to {
+  opacity: 0;
+  transform: translateX(8px);
 }
 .inline-edit-box {
   display: flex;

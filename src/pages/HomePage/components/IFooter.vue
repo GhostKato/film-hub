@@ -15,7 +15,7 @@
 </template>
 
 <script setup lang="ts">
-import ghostLogo from '@/assets/images/logo_dev_2d_transp.png'
+import ghostLogo from '@/assets/images/logo_dev_2d_transp_dark.png'
 
 const START_YEAR = 2025
 const currentYear = new Date().getFullYear()
