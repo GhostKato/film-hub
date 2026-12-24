@@ -33,9 +33,6 @@
     width: 450px;
     height: 200px;
   }
-  .main-title {
-    font-size: 40px;
-  }
 }
 @media (min-width: 1024px) {
   .intro-video {

@@ -79,7 +79,7 @@ export const useAuthStore = defineStore('auth', () => {
       const updatedUser = await FirebaseAPI.updateUserProfile(updates)
       user.value = updatedUser
       notificationStore.success(t('notification_message.updated_profile_success'))
-      notificationStore.info(t('notification_message.updated_profile_info'))
+      notificationStore.info(t('notification_message.updated_profile_user_info'))
     } catch (e: unknown) {
       error.value = e instanceof Error ? e.message : t('notification_message.updated_profile_error')
       notificationStore.error(t('notification_message.updated_profile_error'))
