@@ -50,48 +50,44 @@ const yearLabel = currentYear > START_YEAR ? `${START_YEAR}–${currentYear}` : 
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  white-space: nowrap;
   text-decoration: none;
-  color: var(--color-light-grey);
+  color: rgba(204, 204, 204, 0.78);
   font-size: 14px;
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: 12px;
   border: 1px solid transparent;
   transition:
-    color 0.25s ease,
-    border-color 0.25s ease,
-    background-color 0.25s ease,
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .author-logo {
   width: 26px;
   height: 26px;
   object-fit: contain;
-  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.45));
-  transition:
-    transform 0.25s ease,
-    filter 0.25s ease;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  transition: transform 0.2s ease;
 }
 
 .author-text strong {
   color: var(--color-white);
-  font-weight: 700;
-  letter-spacing: 0.3px;
+  font-weight: 600;
 }
 
 .author-link:hover {
   color: var(--color-white);
-  background-color: var(--glass-bg-light);
-  border-color: var(--glass-border);
-  transform: translateY(-1px);
+  border-color: rgba(220, 45, 40, 0.75);
 }
 
 .author-link:hover .author-logo {
-  transform: scale(1.1);
-  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.85));
+  transform: scale(1.08);
 }
 
 .author-link:active {
-  transform: translateY(1px) scale(0.97);
+  transform: scale(0.98);
 }
 </style>
